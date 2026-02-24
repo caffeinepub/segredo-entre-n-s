@@ -1,0 +1,111 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T17:34:08.910Z",
+  "summary": "The diff implements most of the required functionality including all frontend screens, game state management, question bank, dare bank, and visual theming. However, several key acceptance criteria have notable gaps: the backend question bank is severely under-populated (only 2 spicy and 2 wild questions in backend/main.mo, though frontend gameData.ts claims 100 each), the backend dare bank is essentially empty (only 1 dare added), the backend lacks a getRandomQuestions function with count parameter and a getRandomDare function, and the home screen app name displays 'Segredo Entre Nós' instead of the required 'Our Little Secret'. Most frontend requirements appear implemented, with the game operating offline via local data in gameData.ts.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend stores at least 200 questions total across both modes",
+      "reason": "The backend/main.mo file only has 2 spicy questions and 2 wild questions hardcoded in the arrays. While frontend/src/lib/gameData.ts has 100 questions per mode for offline play, the backend actor itself does not meet the 200-question minimum.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Query function accepts a count parameter and returns a random subset",
+      "reason": "The backend only exposes getQuestions(mode) which returns all questions for a mode. There is no function that accepts a count parameter and returns a random subset.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Backend contains at least 40 built-in dares with intensity tags",
+      "reason": "The backend/main.mo only adds 1 dare to the dare bank. The 40+ dares exist only in the frontend's gameData.ts for local/offline use, not in the backend actor.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Random dare picker respects the intensity filter",
+      "reason": "There is no getRandomDare function exposed in the backend actor. The frontend handles dare selection locally but the backend has no such query function.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Session reset clears scores and history",
+      "reason": "The backend has no resetSession function exposed. The useQueries.ts references actor.resetSession() but this function does not appear in backend/main.mo.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Home screen displays app name 'Our Little Secret'",
+      "reason": "The HomeScreen displays 'Segredo Entre Nos' instead of the required English name 'Our Little Secret'. The build request explicitly requires all user-facing text to be in English and specifies the app name as 'Our Little Secret'.",
+      "evidence": [
+        "frontend/src/components/HomeScreen.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Player name customization input fields on the home screen",
+      "reason": "The build request does not mention any player name input feature. The HomeScreen includes text inputs for Player 1 and Player 2 names which were not requested.",
+      "evidence": [
+        "frontend/src/components/HomeScreen.tsx"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication integration",
+      "reason": "The build request explicitly states no user account system or authentication as a non-goal, yet useInternetIdentity.ts and useActor.ts implement a full Internet Identity and auth client integration.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Session accuracy statistics on the summary screen",
+      "reason": "The build request does not mention accuracy percentage or correct guess counts as session stats. The SessionSummaryScreen displays accuracy percentage and correct guess counts beyond what was specified.",
+      "evidence": [
+        "frontend/src/components/SessionSummaryScreen.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CustomDareForm.tsx",
+    "frontend/src/components/DareScreen.tsx",
+    "frontend/src/components/HomeScreen.tsx",
+    "frontend/src/components/Player1AnswerScreen.tsx",
+    "frontend/src/components/Player2GuessScreen.tsx",
+    "frontend/src/components/RevealScreen.tsx",
+    "frontend/src/components/ScoreboardScreen.tsx",
+    "frontend/src/components/SessionSummaryScreen.tsx",
+    "frontend/src/components/SuspenseScreen.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGameState.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/gameData.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

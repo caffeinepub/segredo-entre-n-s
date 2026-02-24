@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile couples game app (+18) called 'Segredo Entre Nós'. Turn-based Q&A game where Player 1 answers secretly and Player 2 guesses. Correct guess = Player 1 pays a dare; wrong guess = Player 2 pays. Roles alternate automatically.",
+  "architectural_notes": [
+    "App is fully offline-capable; all questions and dares stored locally",
+    "Game state must persist player turn, scores, and match history across sessions"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Dark romantic background with soft bokeh candle lights, deep black and wine-red tones, no text (game-bg.dim_1200x800.png)\n- Abstract dark logo mark — intertwined cursive initials 'S' and 'N' in gold on a deep purple background (logo-mark.dim_256x256.png)\n- Flame icon in wine-red gradient on transparent background for Spicy mode (icon-spicy.dim_128x128.png)\n- Wild/lightning icon in deep purple gradient on transparent background for Wild mode (icon-wild.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-home-screen-with-the-app-name-our-little-secret-a-tagline-mode-selection-spicy-wild-session-type-selection-quick-mode-5-questions-special-night-mode-20-questions-an-intensity-level-selector-for-dares-moderate-bold-wild-and-a-start-game-button-the-screen-must-use-a-dark-theme-black-deep-wine-and-purple-palette-with-a-minimalist-sensual-aesthetic",
+      "title": "Build a home screen with the app name 'Our Little Secret', a tagline, mode selection (Spicy / Wild), session type selection (Quick Mode – 5 questions; Special Night Mode – 20 questions), an intensity level selector for dares (Moderate / Bold / Wild), and a Start Game button. The screen must use a dark theme (black, deep wine, and purple palette) with a minimalist, sensual aesthetic.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-player-1-answer-screen-where-player-1-sees-the-current-question-and-selects-one-answer-from-the-multiple-choice-options-the-selected-answer-must-be-visually-masked-hidden-e-g-shown-as-or-a-lock-icon-after-selection-so-player-2-cannot-see-it-when-they-take-the-device-include-a-pass-to-player-2-button-that-triggers-role-handoff",
+      "title": "Build a Player 1 answer screen where Player 1 sees the current question and selects one answer from the multiple-choice options. The selected answer must be visually masked/hidden (e.g., shown as '***' or a lock icon after selection) so Player 2 cannot see it when they take the device. Include a 'Pass to Player 2' button that triggers role handoff.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-player-2-guess-screen-showing-the-same-question-and-the-same-answer-choices-player-2-selects-their-guess-after-selecting-a-reveal-answer-button-appears-tapping-it-triggers-a-full-screen-animated-suspense-sequence-countdown-or-pulsing-animation-with-subtle-tension-before-revealing-whether-player-2-guessed-correctly-then-display-the-correct-answer-the-verdict-correct-incorrect-and-who-must-pay-the-dare",
+      "title": "Build a Player 2 guess screen showing the same question and the same answer choices. Player 2 selects their guess. After selecting, a 'Reveal Answer' button appears. Tapping it triggers a full-screen animated suspense sequence (countdown or pulsing animation with subtle tension) before revealing whether Player 2 guessed correctly. Then display the correct answer, the verdict (correct/incorrect), and who must pay the dare.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-dare-screen-that-automatically-draws-a-random-dare-from-the-backend-based-on-the-configured-intensity-level-display-the-dare-prominently-include-options-to-re-roll-for-a-different-dare-mark-the-dare-as-completed-advancing-to-the-next-round-or-create-and-save-a-custom-dare-after-the-dare-step-automatically-swap-player-roles-and-start-the-next-question-round",
+      "title": "Build a dare screen that automatically draws a random dare from the backend based on the configured intensity level. Display the dare prominently. Include options to: re-roll for a different dare, mark the dare as completed (advancing to the next round), or create and save a custom dare. After the dare step, automatically swap player roles and start the next question round.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-scoreboard-and-match-history-screen-showing-each-player-s-current-score-a-round-by-round-history-log-question-answers-outcome-and-a-session-summary-displayed-at-the-end-of-a-quick-or-special-night-session-include-a-play-again-and-change-mode-option-on-the-summary-screen",
+      "title": "Build a scoreboard and match history screen showing: each player's current score, a round-by-round history log (question, answers, outcome), and a session summary displayed at the end of a Quick or Special Night session. Include a 'Play Again' and 'Change Mode' option on the summary screen.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-dark-sensual-visual-theme-across-all-screens-deep-black-backgrounds-wine-red-8b0000-range-and-deep-purple-4b0082-range-accents-elegant-serif-or-thin-sans-serif-typography-smooth-fade-and-scale-transitions-between-screens-subtle-glow-effects-on-selected-elements-and-a-minimalist-card-based-layout-all-game-state-must-be-stored-in-react-state-so-the-app-works-fully-offline-without-requiring-backend-connectivity-for-active-gameplay",
+      "title": "Apply a cohesive dark, sensual visual theme across all screens: deep black backgrounds, wine-red (#8B0000 range) and deep purple (#4B0082 range) accents, elegant serif or thin sans-serif typography, smooth fade and scale transitions between screens, subtle glow effects on selected elements, and a minimalist card-based layout. All game state must be stored in React state so the app works fully offline without requiring backend connectivity for active gameplay.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Two game modes: Modo Picante (intimate questions) and Modo Selvagem (provocative/challenging questions)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Multiple-choice answers with hidden reveal mechanic and 'Revelar Resposta' button with suspense animation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Bank of 200+ questions split across the two modes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Automatic player alternation system after each round",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Dare system: automatic dare bank (moderate to bold), custom dare creation, random dare picker, and configurable intensity level",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Dark UI theme (black, wine, purple) with smooth animations, subtle suspense sounds, minimalist sensual layout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Scoring system with internal couple ranking and match history",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Offline mode support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Quick Mode (5 questions) and Special Night Mode (20 questions) session options",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Create a backend actor that stores the full question bank (minimum 200 questions) split across two game modes: 'Spicy' (intimate questions about desires, preferences, and intimacy) and 'Wild' (provocative questions about fantasies, tension, and creativity). Each question must have multiple-choice answer options (3–4 choices). Expose query functions to fetch questions by mode, and to fetch a random subset by count (for Quick Mode and Special Night Mode).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create a backend actor that stores a dare bank (at least 40 dares) with an intensity level (moderate, bold, wild) for each dare. Expose functions to: fetch a random dare filtered by intensity level, add a custom dare (text + intensity), and list all custom dares for the session.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Create a backend actor that tracks game session state: current player turn (Player 1 or Player 2), score for each player, and match history (list of rounds with question, Player 1's answer, Player 2's guess, and outcome). Expose update functions for submitting Player 1's answer, submitting Player 2's guess, recording the dare outcome, advancing the turn, and resetting the session.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Segredo Entre Nós",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

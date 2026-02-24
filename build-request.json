@@ -1,0 +1,222 @@
+{
+  "kind": "build_request",
+  "title": "Couples Adult Party Game – Our Little Secret",
+  "projectName": "Our Little Secret",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor that stores the full question bank (minimum 200 questions) split across two game modes: 'Spicy' (intimate questions about desires, preferences, and intimacy) and 'Wild' (provocative questions about fantasies, tension, and creativity). Each question must have multiple-choice answer options (3–4 choices). Expose query functions to fetch questions by mode, and to fetch a random subset by count (for Quick Mode and Special Night Mode).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Banco com no mínimo 200 perguntas",
+          "Modo Picante",
+          "Modo Selvagem",
+          "As respostas devem ser de múltipla escolha"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores at least 200 questions total across both modes",
+        "Each question has a mode label ('spicy' or 'wild') and an array of 3–4 string answer choices",
+        "Query function returns questions filtered by mode",
+        "Query function accepts a count parameter and returns a random subset"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a backend actor that stores a dare bank (at least 40 dares) with an intensity level (moderate, bold, wild) for each dare. Expose functions to: fetch a random dare filtered by intensity level, add a custom dare (text + intensity), and list all custom dares for the session.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Banco de prendas automáticas (nível moderado a ousado)",
+          "Opção de criar prendas personalizadas",
+          "Sorteador automático de prenda",
+          "Nível de intensidade configurável"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend contains at least 40 built-in dares with intensity tags",
+        "Random dare picker respects the intensity filter",
+        "Custom dares can be added and retrieved within a session"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a backend actor that tracks game session state: current player turn (Player 1 or Player 2), score for each player, and match history (list of rounds with question, Player 1's answer, Player 2's guess, and outcome). Expose update functions for submitting Player 1's answer, submitting Player 2's guess, recording the dare outcome, advancing the turn, and resetting the session.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Sistema automático de alternância entre jogadores",
+          "Sistema de pontuação",
+          "Ranking interno do casal",
+          "Histórico de partidas"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player turn alternates correctly after each round",
+        "Scores increment for the correct player based on guess outcome",
+        "Match history records each round's details",
+        "Session reset clears scores and history"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a home screen with the app name 'Our Little Secret', a tagline, mode selection (Spicy / Wild), session type selection (Quick Mode – 5 questions; Special Night Mode – 20 questions), an intensity level selector for dares (Moderate / Bold / Wild), and a Start Game button. The screen must use a dark theme (black, deep wine, and purple palette) with a minimalist, sensual aesthetic.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Modo Rápido (5 perguntas)",
+          "Modo Noite Especial (20 perguntas seguidas)",
+          "Interface escura (preto, vinho, roxo)",
+          "Layout minimalista e sensual"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home screen displays app name, tagline, and all selectors",
+        "Mode selector toggles between Spicy and Wild",
+        "Session type selector toggles between Quick (5) and Special Night (20)",
+        "Intensity selector has three levels: Moderate, Bold, Wild",
+        "Dark color palette (black, wine red, purple) is applied consistently"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Player 1 answer screen where Player 1 sees the current question and selects one answer from the multiple-choice options. The selected answer must be visually masked/hidden (e.g., shown as '***' or a lock icon after selection) so Player 2 cannot see it when they take the device. Include a 'Pass to Player 2' button that triggers role handoff.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Jogador 1 responde às perguntas em segredo",
+          "A resposta escolhida fica oculta até o momento da revelação"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player 1 can select one answer from 3–4 choices",
+        "After selection, the chosen answer is visually hidden (masked)",
+        "'Pass to Player 2' button appears after selection and advances the flow"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Player 2 guess screen showing the same question and the same answer choices. Player 2 selects their guess. After selecting, a 'Reveal Answer' button appears. Tapping it triggers a full-screen animated suspense sequence (countdown or pulsing animation with subtle tension) before revealing whether Player 2 guessed correctly. Then display the correct answer, the verdict (correct/incorrect), and who must pay the dare.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Jogador 2 tenta adivinhar qual foi a resposta escolhida",
+          "Botão 'Revelar Resposta'",
+          "Tela animada de suspense antes da revelação"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player 2 sees the same question and choices as Player 1",
+        "'Reveal Answer' button appears after Player 2 selects a guess",
+        "Suspense animation plays before the answer is revealed",
+        "Reveal screen shows the correct answer, guess result, and which player pays the dare"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build a dare screen that automatically draws a random dare from the backend based on the configured intensity level. Display the dare prominently. Include options to: re-roll for a different dare, mark the dare as completed (advancing to the next round), or create and save a custom dare. After the dare step, automatically swap player roles and start the next question round.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Prendas automáticas ou opção de criar prendas personalizadas",
+          "Sorteador automático de prenda",
+          "Após a rodada, os papéis se invertem automaticamente"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A dare is fetched and displayed automatically after each round",
+        "Re-roll fetches a different dare at the same intensity",
+        "Custom dare creation saves and can be drawn in future rounds",
+        "Completing the dare advances to the next round with swapped player roles"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build a scoreboard and match history screen showing: each player's current score, a round-by-round history log (question, answers, outcome), and a session summary displayed at the end of a Quick or Special Night session. Include a 'Play Again' and 'Change Mode' option on the summary screen.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Sistema de pontuação",
+          "Ranking interno do casal",
+          "Histórico de partidas"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Scoreboard is accessible during the game",
+        "Match history lists all completed rounds with question, answers, and outcome",
+        "End-of-session summary screen shows final scores and highlights",
+        "'Play Again' resets session; 'Change Mode' returns to home"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Apply a cohesive dark, sensual visual theme across all screens: deep black backgrounds, wine-red (#8B0000 range) and deep purple (#4B0082 range) accents, elegant serif or thin sans-serif typography, smooth fade and scale transitions between screens, subtle glow effects on selected elements, and a minimalist card-based layout. All game state must be stored in React state so the app works fully offline without requiring backend connectivity for active gameplay.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Interface escura (preto, vinho, roxo)",
+          "Animações suaves",
+          "Layout minimalista e sensual",
+          "Modo offline"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens use black/wine/purple palette with no light backgrounds",
+        "Transitions between screens are animated (fade or slide)",
+        "Selected answer choices display a subtle glow highlight",
+        "App functions fully with locally loaded question and dare data when offline"
+      ]
+    }
+  ],
+  "constraints": [
+    "All question and dare data must be preloaded in the backend; no external API calls",
+    "Answer selection by Player 1 must never be visible to Player 2 before the reveal",
+    "Do not use blue or green as primary accent colors — use only black, wine red, and purple tones",
+    "All user-facing text must be in English"
+  ],
+  "nonGoals": [
+    "No user account system or authentication",
+    "No multiplayer over a network — game is pass-and-play on a single device",
+    "No real-money transactions or in-app purchases",
+    "No explicit imagery or video content",
+    "No social sharing features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark romantic background with soft bokeh candle lights, deep black and wine-red tones, no text (game-bg.dim_1200x800.png)",
+      "Abstract dark logo mark — intertwined cursive initials 'S' and 'N' in gold on a deep purple background (logo-mark.dim_256x256.png)",
+      "Flame icon in wine-red gradient on transparent background for Spicy mode (icon-spicy.dim_128x128.png)",
+      "Wild/lightning icon in deep purple gradient on transparent background for Wild mode (icon-wild.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

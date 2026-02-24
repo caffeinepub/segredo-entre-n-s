@@ -1,0 +1,238 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T17:34:08.913Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 9,
+    "implemented": 6,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a backend actor that stores the full question bank (minimum 200 questions) split across two game modes: 'Spicy' (intimate questions about desires, preferences, and intimacy) and 'Wild' (provocative questions about fantasies, tension, and creativity). Each question must have multiple-choice answer options (3–4 choices). Expose query functions to fetch questions by mode, and to fetch a random subset by count (for Quick Mode and Special Night Mode).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create a backend actor that stores a dare bank (at least 40 dares) with an intensity level (moderate, bold, wild) for each dare. Expose functions to: fetch a random dare filtered by intensity level, add a custom dare (text + intensity), and list all custom dares for the session.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create a backend actor that tracks game session state: current player turn (Player 1 or Player 2), score for each player, and match history (list of rounds with question, Player 1's answer, Player 2's guess, and outcome). Expose update functions for submitting Player 1's answer, submitting Player 2's guess, recording the dare outcome, advancing the turn, and resetting the session.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Build a home screen with the app name 'Our Little Secret', a tagline, mode selection (Spicy / Wild), session type selection (Quick Mode – 5 questions; Special Night Mode – 20 questions), an intensity level selector for dares (Moderate / Bold / Wild), and a Start Game button. The screen must use a dark theme (black, deep wine, and purple palette) with a minimalist, sensual aesthetic.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/HomeScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/HomeScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Build a Player 1 answer screen where Player 1 sees the current question and selects one answer from the multiple-choice options. The selected answer must be visually masked/hidden (e.g., shown as '***' or a lock icon after selection) so Player 2 cannot see it when they take the device. Include a 'Pass to Player 2' button that triggers role handoff.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Player1AnswerScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Player1AnswerScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a Player 2 guess screen showing the same question and the same answer choices. Player 2 selects their guess. After selecting, a 'Reveal Answer' button appears. Tapping it triggers a full-screen animated suspense sequence (countdown or pulsing animation with subtle tension) before revealing whether Player 2 guessed correctly. Then display the correct answer, the verdict (correct/incorrect), and who must pay the dare.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Player2GuessScreen.tsx",
+          "frontend/src/components/RevealScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Player2GuessScreen.tsx",
+          "frontend/src/components/RevealScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Build a dare screen that automatically draws a random dare from the backend based on the configured intensity level. Display the dare prominently. Include options to: re-roll for a different dare, mark the dare as completed (advancing to the next round), or create and save a custom dare. After the dare step, automatically swap player roles and start the next question round.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/DareScreen.tsx",
+          "frontend/src/components/CustomDareForm.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/DareScreen.tsx",
+          "frontend/src/components/CustomDareForm.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Build a scoreboard and match history screen showing: each player's current score, a round-by-round history log (question, answers, outcome), and a session summary displayed at the end of a Quick or Special Night session. Include a 'Play Again' and 'Change Mode' option on the summary screen.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ScoreboardScreen.tsx",
+          "frontend/src/components/SessionSummaryScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ScoreboardScreen.tsx",
+          "frontend/src/components/SessionSummaryScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Apply a cohesive dark, sensual visual theme across all screens: deep black backgrounds, wine-red (#8B0000 range) and deep purple (#4B0082 range) accents, elegant serif or thin sans-serif typography, smooth fade and scale transitions between screens, subtle glow effects on selected elements, and a minimalist card-based layout. All game state must be stored in React state so the app works fully offline without requiring backend connectivity for active gameplay.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/hooks/useGameState.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/hooks/useGameState.ts",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/game-bg.dim_1200x800.png",
+    "frontend/public/assets/generated/icon-spicy.dim_128x128.png",
+    "frontend/public/assets/generated/icon-wild.dim_128x128.png",
+    "frontend/public/assets/generated/logo-mark.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/CustomDareForm.tsx",
+    "frontend/src/components/DareScreen.tsx",
+    "frontend/src/components/HomeScreen.tsx",
+    "frontend/src/components/Player1AnswerScreen.tsx",
+    "frontend/src/components/Player2GuessScreen.tsx",
+    "frontend/src/components/RevealScreen.tsx",
+    "frontend/src/components/ScoreboardScreen.tsx",
+    "frontend/src/components/SessionSummaryScreen.tsx",
+    "frontend/src/components/SuspenseScreen.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGameState.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/gameData.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "frontend/src/lib/gameData.ts": "Contains the full question banks for Spicy and Wild modes (100 questions each), built-in dares with intensity levels, and helper functions for random question/dare selection. Fixed the typo on line 53 where `options =` was incorrectly using `=` instead of `:`.",
+  "frontend/src/App.tsx": "Main application entry point that wraps the app in `GameStateProvider` and renders the correct screen component based on the current game state via a `GameRouter` switch.",
+  "frontend/src/components/SessionSummaryScreen.tsx": "End-of-session summary screen displaying final scores for both players, session statistics (rounds played, correct guesses, accuracy), a scrollable round highlights list, and Play Again / Change Mode action buttons with footer attribution."
+}

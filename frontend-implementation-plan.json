@@ -1,0 +1,164 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Couples Adult Party Game – Our Little Secret",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Build home screen with mode selection, session type, intensity selector, and dark sensual theme",
+      "acceptanceCriteria": [
+        "Home screen displays app name, tagline, and all selectors",
+        "Mode selector toggles between Spicy and Wild",
+        "Session type selector toggles between Quick (5) and Special Night (20)",
+        "Intensity selector has three levels: Moderate, Bold, Wild",
+        "Dark color palette (black, wine red, purple) is applied consistently"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HomeScreen.tsx",
+          "operation": "create",
+          "description": "Create the home screen component with app name 'Our Little Secret', tagline, mode selector (Spicy/Wild), session type selector (Quick Mode - 5 questions / Special Night Mode - 20 questions), intensity level selector (Moderate/Bold/Wild), and Start Game button. Use the generated logo-mark image from frontend/public/assets/generated/logo-mark.dim_256x256.png. Apply dark theme with black background, wine-red (#8B0000) and deep purple (#4B0082) accents. Use mode icons from frontend/public/assets/generated/icon-spicy.dim_128x128.png and frontend/public/assets/generated/icon-wild.dim_128x128.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and wire HomeScreen component as the initial route/view. Set up routing structure to navigate between game screens. Initialize game state management for mode, session type, intensity level, current screen, player turn, scores, and round history."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Player 1 answer screen with question display, multiple-choice selection, answer masking, and handoff button",
+      "acceptanceCriteria": [
+        "Player 1 can select one answer from 3–4 choices",
+        "After selection, the chosen answer is visually hidden (masked)",
+        "'Pass to Player 2' button appears after selection and advances the flow"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Player1AnswerScreen.tsx",
+          "operation": "create",
+          "description": "Create Player 1 answer screen displaying the current question text and multiple-choice options (3–4 choices). After Player 1 selects an answer, mask it visually (show as '***' or lock icon) so Player 2 cannot see the selection. Show 'Pass to Player 2' button after selection. Store the selected answer in local state and call backend submitAnswer function. Use dark theme with wine-red and purple accents, card-based layout, and subtle glow on selected elements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Player1AnswerScreen into the routing/screen flow. Ensure navigation from HomeScreen to Player1AnswerScreen when game starts. Manage question fetching from backend based on selected mode and session type."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Player 2 guess screen with question display, guess selection, suspense animation, and reveal logic",
+      "acceptanceCriteria": [
+        "Player 2 sees the same question and choices as Player 1",
+        "'Reveal Answer' button appears after Player 2 selects a guess",
+        "Suspense animation plays before the answer is revealed",
+        "Reveal screen shows the correct answer, guess result, and which player pays the dare"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Player2GuessScreen.tsx",
+          "operation": "create",
+          "description": "Create Player 2 guess screen displaying the same question and answer choices shown to Player 1. Player 2 selects their guess. After selection, show 'Reveal Answer' button. On tap, call backend submitGuess function, then trigger full-screen suspense animation (countdown or pulsing effect with tension). After animation, display the reveal screen showing the correct answer, whether the guess was correct, and which player must pay the dare. Use dark theme with smooth transitions."
+        },
+        {
+          "path": "frontend/src/components/RevealScreen.tsx",
+          "operation": "create",
+          "description": "Create reveal screen component that displays the correct answer, Player 2's guess, the verdict (correct/incorrect), and which player pays the dare. Include a 'Continue to Dare' button that advances to the dare screen. Use dramatic reveal styling with wine-red for incorrect and deep purple for correct outcomes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Player2GuessScreen and RevealScreen into the routing flow. Ensure navigation from Player1AnswerScreen → Player2GuessScreen → RevealScreen → DareScreen sequence."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build dare screen with automatic dare drawing, re-roll, completion tracking, and custom dare creation",
+      "acceptanceCriteria": [
+        "A dare is fetched and displayed automatically after each round",
+        "Re-roll fetches a different dare at the same intensity",
+        "Custom dare creation saves and can be drawn in future rounds",
+        "Completing the dare advances to the next round with swapped player roles"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DareScreen.tsx",
+          "operation": "create",
+          "description": "Create dare screen that automatically fetches a random dare from backend based on configured intensity level. Display the dare prominently in a card. Include 'Re-roll' button to fetch a different dare at same intensity, 'Mark Complete' button to record outcome and advance to next round, and 'Create Custom Dare' button to open custom dare form. After completion, call backend recordOutcome and swap player roles. Use dark theme with bold typography for dare text."
+        },
+        {
+          "path": "frontend/src/components/CustomDareForm.tsx",
+          "operation": "create",
+          "description": "Create custom dare creation form component with text input for dare text and intensity level selector (Moderate/Bold/Wild). On submit, call backend addCustomDare function to save the custom dare. Style as a modal overlay with dark theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire DareScreen into the routing flow after RevealScreen. Manage dare fetching logic and custom dare state. After dare completion, advance to the next question round with swapped player roles (Player 1 ↔ Player 2)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build scoreboard and match history screen with session summary and replay options",
+      "acceptanceCriteria": [
+        "Scoreboard is accessible during the game",
+        "Match history lists all completed rounds with question, answers, and outcome",
+        "End-of-session summary screen shows final scores and highlights",
+        "'Play Again' resets session; 'Change Mode' returns to home"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ScoreboardScreen.tsx",
+          "operation": "create",
+          "description": "Create scoreboard screen displaying Player 1 and Player 2 current scores, and a round-by-round history log showing question, Player 1's answer, Player 2's guess, and outcome for each completed round. Fetch game state from backend getCurrentState function. Include 'Back to Game' button. Use dark theme with wine-red and purple score highlights."
+        },
+        {
+          "path": "frontend/src/components/SessionSummaryScreen.tsx",
+          "operation": "create",
+          "description": "Create end-of-session summary screen displaying final scores, winner announcement, and match highlights. Include 'Play Again' button that calls backend resetSession and restarts with the same settings, and 'Change Mode' button that returns to HomeScreen. Use celebratory styling with the dark theme palette."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ScoreboardScreen as an accessible overlay/modal during gameplay (via a score icon button). Wire SessionSummaryScreen to display after all questions in the session are completed (5 for Quick Mode, 20 for Special Night Mode). Handle session reset and mode change navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Apply cohesive dark sensual theme, smooth animations, and offline-capable state management across all screens",
+      "acceptanceCriteria": [
+        "All screens use black/wine/purple palette with no light backgrounds",
+        "Transitions between screens are animated (fade or slide)",
+        "Selected answer choices display a subtle glow highlight",
+        "App functions fully with locally loaded question and dare data when offline"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global dark theme color palette using CSS custom properties: deep black (#000000) for backgrounds, wine-red (#8B0000, #A52A2A) and deep purple (#4B0082, #6A0DAD) for accents, light gray (#E5E5E5) for text. Set elegant serif or thin sans-serif typography (e.g., 'Playfair Display', 'Montserrat'). Add global transition and animation utilities for fade and scale effects. Add subtle glow effect classes using box-shadow for selected elements. Set the generated game-bg image from frontend/public/assets/generated/game-bg.dim_1200x800.png as a subtle background texture."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind config to include custom color palette (black, wine-red, deep purple), custom font families (serif/sans-serif), custom transition timing functions for smooth animations, and custom box-shadow utilities for glow effects. Ensure no blue or green colors are used as primary accents."
+        },
+        {
+          "path": "frontend/src/hooks/useGameState.ts",
+          "operation": "create",
+          "description": "Create custom React hook to manage all game state locally: current screen, selected mode, session type, intensity level, question bank (preloaded from backend), dare bank (preloaded from backend), current player turn, Player 1 and Player 2 scores, current question, Player 1's answer, Player 2's guess, round history, and custom dares. Preload questions and dares from backend on app initialization. Store all state in React state/context so the app works fully offline after initial load. Include helper functions to advance rounds, swap players, update scores, and reset session."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and use the useGameState hook to provide game state to all child components via React Context. Ensure all screen transitions use smooth fade or slide animations. Implement offline-capable gameplay by preloading all question and dare data on mount and managing state locally."
+        }
+      ]
+    }
+  ]
+}

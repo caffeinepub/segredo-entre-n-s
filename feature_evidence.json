@@ -1,0 +1,124 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-home-screen-with-the-app-name-our-little-secret-a-tagline-mode-selection-spicy-wild-session-type-selection-quick-mode-5-questions-special-night-mode-20-questions-an-intensity-level-selector-for-dares-moderate-bold-wild-and-a-start-game-button-the-screen-must-use-a-dark-theme-black-deep-wine-and-purple-palette-with-a-minimalist-sensual-aesthetic",
+      "featureTitle": "Build a home screen with the app name 'Our Little Secret', a tagline, mode selection (Spicy / Wild), session type selection (Quick Mode – 5 questions; Special Night Mode – 20 questions), an intensity level selector for dares (Moderate / Bold / Wild), and a Start Game button. The screen must use a dark theme (black, deep wine, and purple palette) with a minimalist, sensual aesthetic.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HomeScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-player-1-answer-screen-where-player-1-sees-the-current-question-and-selects-one-answer-from-the-multiple-choice-options-the-selected-answer-must-be-visually-masked-hidden-e-g-shown-as-or-a-lock-icon-after-selection-so-player-2-cannot-see-it-when-they-take-the-device-include-a-pass-to-player-2-button-that-triggers-role-handoff",
+      "featureTitle": "Build a Player 1 answer screen where Player 1 sees the current question and selects one answer from the multiple-choice options. The selected answer must be visually masked/hidden (e.g., shown as '***' or a lock icon after selection) so Player 2 cannot see it when they take the device. Include a 'Pass to Player 2' button that triggers role handoff.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Player1AnswerScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-player-2-guess-screen-showing-the-same-question-and-the-same-answer-choices-player-2-selects-their-guess-after-selecting-a-reveal-answer-button-appears-tapping-it-triggers-a-full-screen-animated-suspense-sequence-countdown-or-pulsing-animation-with-subtle-tension-before-revealing-whether-player-2-guessed-correctly-then-display-the-correct-answer-the-verdict-correct-incorrect-and-who-must-pay-the-dare",
+      "featureTitle": "Build a Player 2 guess screen showing the same question and the same answer choices. Player 2 selects their guess. After selecting, a 'Reveal Answer' button appears. Tapping it triggers a full-screen animated suspense sequence (countdown or pulsing animation with subtle tension) before revealing whether Player 2 guessed correctly. Then display the correct answer, the verdict (correct/incorrect), and who must pay the dare.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Player2GuessScreen.tsx",
+        "frontend/src/components/RevealScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-dare-screen-that-automatically-draws-a-random-dare-from-the-backend-based-on-the-configured-intensity-level-display-the-dare-prominently-include-options-to-re-roll-for-a-different-dare-mark-the-dare-as-completed-advancing-to-the-next-round-or-create-and-save-a-custom-dare-after-the-dare-step-automatically-swap-player-roles-and-start-the-next-question-round",
+      "featureTitle": "Build a dare screen that automatically draws a random dare from the backend based on the configured intensity level. Display the dare prominently. Include options to: re-roll for a different dare, mark the dare as completed (advancing to the next round), or create and save a custom dare. After the dare step, automatically swap player roles and start the next question round.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CustomDareForm.tsx",
+        "frontend/src/components/DareScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-scoreboard-and-match-history-screen-showing-each-player-s-current-score-a-round-by-round-history-log-question-answers-outcome-and-a-session-summary-displayed-at-the-end-of-a-quick-or-special-night-session-include-a-play-again-and-change-mode-option-on-the-summary-screen",
+      "featureTitle": "Build a scoreboard and match history screen showing: each player's current score, a round-by-round history log (question, answers, outcome), and a session summary displayed at the end of a Quick or Special Night session. Include a 'Play Again' and 'Change Mode' option on the summary screen.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ScoreboardScreen.tsx",
+        "frontend/src/components/SessionSummaryScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-dark-sensual-visual-theme-across-all-screens-deep-black-backgrounds-wine-red-8b0000-range-and-deep-purple-4b0082-range-accents-elegant-serif-or-thin-sans-serif-typography-smooth-fade-and-scale-transitions-between-screens-subtle-glow-effects-on-selected-elements-and-a-minimalist-card-based-layout-all-game-state-must-be-stored-in-react-state-so-the-app-works-fully-offline-without-requiring-backend-connectivity-for-active-gameplay",
+      "featureTitle": "Apply a cohesive dark, sensual visual theme across all screens: deep black backgrounds, wine-red (#8B0000 range) and deep purple (#4B0082 range) accents, elegant serif or thin sans-serif typography, smooth fade and scale transitions between screens, subtle glow effects on selected elements, and a minimalist card-based layout. All game state must be stored in React state so the app works fully offline without requiring backend connectivity for active gameplay.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useGameState.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
